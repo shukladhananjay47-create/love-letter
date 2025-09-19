@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Love Letter ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Dancing Script', cursive;
+      background: linear-gradient(135deg, #d96b8f, #6b0a4f);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.7);
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      text-shadow: 0 0 8px rgba(255,255,255,0.7);
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      max-width: 700px;
+      padding: 40px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.6);
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+      text-align: center;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .letter p {
+      font-size: 1.4rem;
+      line-height: 1.8;
+      margin: 20px 0;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    }
+    .letter p:nth-child(1) { animation-delay: 1s; }
+    .letter p:nth-child(2) { animation-delay: 3s; }
+    .letter p:nth-child(3) { animation-delay: 5s; }
+    .letter p:nth-child(4) { animation-delay: 7s; }
+    .letter p:nth-child(5) { animation-delay: 9s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #ffe6f0;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #ff6b81;
+      color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="hearts"></div>
+
+  <div class="container">
+    <h1>Happy Birthday My Love ❤️</h1>
+    <div class="letter">
+      <p>"Happy birthday to the love of my life!"😇❤️</p>
+      <p>Wishing a very special birthday to the love of my life. You make every day magical, and I’m so grateful for your presence in my life.😘</p>
+      <p>Every Moment with you is a treasure, and I'm so Lucky to have found somone as
+Ineredible as you.😍.</p>
+      <p>🫶🏻.</p>
+      <p> 😘. 💕</p>
+      <div class="signature">— my love ❤️</div>
+    </div>
+
+    <div class="buttons">
+      <button onclick="playMusic()">Play Music 🎶</button>
+      <button onclick="window.print()">Print / Save 💌</button>
+    </div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" src="song.mp3" preload="auto"></audio>
+
+  <script>
+    // Floating hearts animation
+    const heartsContainer = document.querySelector('.hearts');
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      heart.innerHTML = '❤';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+
+    // Play music reliably on button click
+    function playMusic() {
+      const music = document.getElementById('bgMusic');
+      music.play().catch(err => {
+        alert("Click the button to allow music to play 🎵");
+      });
+    }
+  </script>
+</body>
+</html>
